@@ -91,6 +91,14 @@ Analyzed 20 CI runs from March 15. Identified 3 distinct failure categories:
 **Key Findings:**
 - **Total workflows:** 15 (7 load-bearing core, 7 admin/automation, 1 ghost)
 - **Authorship:** bradygaster 46 commits (65%), Copilot 7 (10%), team 17 (24%)
+
+### PR #752 Pagination Fix — July 2026
+
+**Context:** Review feedback on PR #752 (squad-pr-readiness.yml) identified that `checks.listForRef` used `per_page: 100` without the `github.paginate()` wrapper. PRs with 100+ check runs could silently miss checks, causing false "CI passing" results.
+
+**Fix:** Wrapped `checks.listForRef` in `github.paginate()` and updated the response access from `checkRuns.check_runs` to the flat paginated array. This matches the existing pagination pattern used for commits, reviews, files, and comments in the same workflow.
+
+**Pattern:** All list API calls in GitHub Actions scripts should use `github.paginate()` — even when 100 results seems "enough." CI pipelines with many matrix jobs, reusable workflows, or external integrations can easily exceed 100 check runs.
 - **v0.9.1 Scramble:** Copilot made 4 commits on 2026-03-23 trying to work around GitHub platform bug (workflow_dispatch returns 422 after file renames/deletes)
 - **Ghost file identified:** `publish-npm.yml` (deleted but still in GitHub's workflow cache) → requires manual deletion via API
 - **Zero duplication:** Each workflow has clear, non-overlapping responsibility
