@@ -207,11 +207,12 @@ jobs:
               const { data: status } = await github.rest.repos.getCombinedStatusForRef({
                 owner, repo, ref: pr.head.sha
               });
-              const { data: checkRuns } = await github.rest.checks.listForRef({
-                owner, repo, ref: pr.head.sha, per_page: 100
-              });
+              const allCheckRuns = await github.paginate(
+                github.rest.checks.listForRef,
+                { owner, repo, ref: pr.head.sha, per_page: 100 }
+              );
               // Filter out this workflow's own check
-              const otherChecks = checkRuns.check_runs.filter(cr =>
+              const otherChecks = allCheckRuns.filter(cr =>
                 cr.name !== 'readiness' && cr.name !== 'PR Readiness Check'
               );
               const failedChecks = otherChecks.filter(cr =>
