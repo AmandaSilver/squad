@@ -1,0 +1,524 @@
+{
+  "generated": "2026-04-02T12:14:27.294Z",
+  "generator": "scripts/generate-repo-registry.mjs",
+  "metadata": {
+    "routing_md_hash": "sha256:ee07032aed5e",
+    "templates_ts_hash": "sha256:d0a00c1c2d92",
+    "package_json_hash": "sha256:82bb338925d1"
+  },
+  "modules": {
+    "src/adapter/": {
+      "primary": "EECOM",
+      "secondary": "CAPCOM",
+      "package": "squad-sdk"
+    },
+    "src/agents/": {
+      "primary": "Procedures",
+      "secondary": "EECOM",
+      "package": "squad-sdk"
+    },
+    "src/build/": {
+      "primary": "CONTROL",
+      "secondary": "Network",
+      "package": "squad-sdk"
+    },
+    "src/casting/": {
+      "primary": "EECOM",
+      "secondary": "Procedures",
+      "package": "squad-sdk"
+    },
+    "src/cli/": {
+      "primary": "EECOM",
+      "secondary": "Network",
+      "package": "squad-cli"
+    },
+    "src/client/": {
+      "primary": "CAPCOM",
+      "secondary": "EECOM",
+      "package": "squad-sdk"
+    },
+    "src/config/": {
+      "primary": "CONTROL",
+      "secondary": "EECOM",
+      "package": "squad-sdk"
+    },
+    "src/coordinator/": {
+      "primary": "Procedures",
+      "secondary": "Flight",
+      "package": "squad-sdk"
+    },
+    "src/hooks/": {
+      "primary": "RETRO",
+      "secondary": "EECOM",
+      "package": "squad-sdk"
+    },
+    "src/marketplace/": {
+      "primary": "Network",
+      "secondary": "EECOM",
+      "package": "squad-sdk"
+    },
+    "src/ralph/": {
+      "primary": "EECOM",
+      "secondary": null,
+      "package": "squad-sdk"
+    },
+    "src/runtime/": {
+      "primary": "GNC",
+      "secondary": "EECOM",
+      "package": "squad-sdk"
+    },
+    "src/sharing/": {
+      "primary": "EECOM",
+      "secondary": "Network",
+      "package": "squad-sdk"
+    },
+    "src/skills/": {
+      "primary": "Procedures",
+      "secondary": null,
+      "package": "squad-sdk"
+    },
+    "src/tools/": {
+      "primary": "EECOM",
+      "secondary": "CAPCOM",
+      "package": "squad-sdk"
+    },
+    "src/cli/shell/": {
+      "primary": "VOX",
+      "secondary": "DSKY",
+      "package": "squad-cli"
+    },
+    "src/cli/shell/components/": {
+      "primary": "DSKY",
+      "secondary": "VOX",
+      "package": "squad-cli"
+    },
+    "tests/acceptance/": {
+      "primary": "Sims",
+      "secondary": "FIDO",
+      "package": null
+    },
+    "src/index.ts": {
+      "primary": "CONTROL",
+      "secondary": "Flight",
+      "package": "squad-sdk"
+    }
+  },
+  "criticalFiles": [
+    {
+      "path": ".github/agents/squad.agent.md",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/casting-history.json",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/casting-policy.json",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/casting-registry.json",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/charter.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/constraint-tracking.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/copilot-instructions.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/history.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/mcp-config.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/multi-agent-format.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/orchestration-log.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/plugin-marketplace.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/raw-agent-output.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/roster.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/run-output.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/scribe-charter.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/skill.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".squad/issue-lifecycle.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".copilot/skills/squad-conventions/SKILL.md",
+      "tier": "high",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-ci.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-docs.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-heartbeat.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-insider-release.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-issue-assign.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-label-enforce.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-preview.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-promote.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-release.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/squad-triage.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": ".github/workflows/sync-squad-labels.yml",
+      "tier": "critical",
+      "source": "TEMPLATE_MANIFEST"
+    },
+    {
+      "path": "package.json",
+      "tier": "critical",
+      "source": "convention"
+    },
+    {
+      "path": "packages/squad-sdk/package.json",
+      "tier": "critical",
+      "source": "convention"
+    },
+    {
+      "path": "packages/squad-cli/package.json",
+      "tier": "critical",
+      "source": "convention"
+    },
+    {
+      "path": ".squad/routing.md",
+      "tier": "high",
+      "source": "convention"
+    },
+    {
+      "path": "tsconfig.json",
+      "tier": "high",
+      "source": "convention"
+    }
+  ],
+  "packages": {
+    "squad-cli": {
+      "path": "packages/squad-cli"
+    },
+    "squad-sdk": {
+      "path": "packages/squad-sdk"
+    }
+  },
+  "templateFiles": [
+    {
+      "template": "squad.agent.md.template",
+      "target": ".github/agents/squad.agent.md",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "casting-history.json",
+      "target": ".squad/casting-history.json",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "casting-policy.json",
+      "target": ".squad/casting-policy.json",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "casting-registry.json",
+      "target": ".squad/casting-registry.json",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "charter.md",
+      "target": ".squad/charter.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "constraint-tracking.md",
+      "target": ".squad/constraint-tracking.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "copilot-instructions.md",
+      "target": ".squad/copilot-instructions.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "history.md",
+      "target": ".squad/history.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "mcp-config.md",
+      "target": ".squad/mcp-config.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "multi-agent-format.md",
+      "target": ".squad/multi-agent-format.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "orchestration-log.md",
+      "target": ".squad/orchestration-log.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "plugin-marketplace.md",
+      "target": ".squad/plugin-marketplace.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "raw-agent-output.md",
+      "target": ".squad/raw-agent-output.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "roster.md",
+      "target": ".squad/roster.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "run-output.md",
+      "target": ".squad/run-output.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "scribe-charter.md",
+      "target": ".squad/scribe-charter.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "skill.md",
+      "target": ".squad/skill.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "ceremonies.md",
+      "target": ".squad/ceremonies.md",
+      "overwriteOnUpgrade": false,
+      "tier": "medium"
+    },
+    {
+      "template": "routing.md",
+      "target": ".squad/routing.md",
+      "overwriteOnUpgrade": false,
+      "tier": "medium"
+    },
+    {
+      "template": "identity/now.md",
+      "target": ".squad/identity/now.md",
+      "overwriteOnUpgrade": false,
+      "tier": "medium"
+    },
+    {
+      "template": "identity/wisdom.md",
+      "target": ".squad/identity/wisdom.md",
+      "overwriteOnUpgrade": false,
+      "tier": "medium"
+    },
+    {
+      "template": "issue-lifecycle.md",
+      "target": ".squad/issue-lifecycle.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "skills/squad-conventions/SKILL.md",
+      "target": ".copilot/skills/squad-conventions/SKILL.md",
+      "overwriteOnUpgrade": true,
+      "tier": "high"
+    },
+    {
+      "template": "workflows/squad-ci.yml",
+      "target": ".github/workflows/squad-ci.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-docs.yml",
+      "target": ".github/workflows/squad-docs.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-heartbeat.yml",
+      "target": ".github/workflows/squad-heartbeat.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-insider-release.yml",
+      "target": ".github/workflows/squad-insider-release.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-issue-assign.yml",
+      "target": ".github/workflows/squad-issue-assign.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-label-enforce.yml",
+      "target": ".github/workflows/squad-label-enforce.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-preview.yml",
+      "target": ".github/workflows/squad-preview.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-promote.yml",
+      "target": ".github/workflows/squad-promote.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-release.yml",
+      "target": ".github/workflows/squad-release.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/squad-triage.yml",
+      "target": ".github/workflows/squad-triage.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    },
+    {
+      "template": "workflows/sync-squad-labels.yml",
+      "target": ".github/workflows/sync-squad-labels.yml",
+      "overwriteOnUpgrade": true,
+      "tier": "critical"
+    }
+  ],
+  "criticalityTiers": {
+    "critical": {
+      "level": 1,
+      "impact": 10,
+      "description": "Breaking changes affect all users"
+    },
+    "high": {
+      "level": 2,
+      "impact": 5,
+      "description": "Breaking changes affect most workflows"
+    },
+    "medium": {
+      "level": 3,
+      "impact": 2,
+      "description": "Changes affect specific features"
+    },
+    "low": {
+      "level": 4,
+      "impact": 1,
+      "description": "Changes are isolated"
+    },
+    "unknown": {
+      "level": 5,
+      "impact": 0,
+      "description": "Unmapped path ΓÇö update routing.md"
+    }
+  }
+}

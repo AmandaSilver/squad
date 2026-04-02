@@ -4,6 +4,23 @@
 
 ## Learnings
 
+### Registry query layer (#748) (2026-04-03)
+
+**Context:** Implemented `scripts/registry-query.mjs` — the shared query & analysis layer over `.squad/repo-registry.json` (PR #737). This is the foundation consumed by both #670 (layout manifest) and #733 (PR impact analysis).
+
+**Architecture decisions:**
+1. Pure functions only — `resolveFile`, `analyzeFiles`, `computeRiskTier`, `getInvolvedOwners` all take explicit inputs and return data. No global state, no singleton cache (unlike registry-utils.mjs which caches internally). This makes testing deterministic and composability trivial.
+2. Internal module resolution — rather than importing `resolveFileToModule` from registry-utils.mjs (which uses a module-level cache tied to a fixed file path), implemented `resolveFileToModuleInternal` that operates on the passed-in registry object. This keeps the query layer pure and avoids coupling to registry-utils's singleton pattern.
+3. Risk tier thresholds from #733 PRD: LOW ≤1 mod + ≤5 files, MEDIUM 2-4 mods OR 6-20 files, HIGH 5-8 mods OR 21-50 files OR critical, CRITICAL >8 mods OR >50 files OR >10 deletions.
+4. Owner aggregation uses `owner:role` composite key for deduplication — same person can appear as both primary and secondary across different modules.
+
+**Key files:**
+- `scripts/registry-query.mjs` — 5 exported functions, ~280 lines
+- `test/registry-query.test.ts` — 33 test cases covering all path types, batch analysis, risk tiers, owner ranking
+- `.squad/repo-registry.json` — data source (from PR #737)
+
+**Pattern:** When building a query layer over structured data, keep the data loading separate from the query functions. `loadRegistry()` is the only impure function; everything else is a pure transform. This makes the test suite fast (load once in `beforeAll`, reuse across all tests).
+
 ### archiveDecisions() count-based fallback (#626) (2025-07-24)
 
 **Context:** `archiveDecisions()` in `packages/squad-cli/src/cli/core/nap.ts` silently returned `null` when all `###` entries were <30 days old (`old.length === 0`), even if the file was well over 20KB. Active projects generating many decisions per session could hit 145KB+ — 35K tokens burned per agent spawn.
