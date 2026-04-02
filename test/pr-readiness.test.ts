@@ -12,6 +12,7 @@ import {
   checkBranchFreshness,
   checkCopilotReview,
   checkChangeset,
+  checkScopeClean,
   checkMergeability,
   checkCIStatus,
   buildChecklist,
@@ -205,6 +206,60 @@ describe('checkChangeset', () => {
     const files = [{ filename: 'packages/squad-sdk/src/index.ts' }];
     const result = checkChangeset(files, null);
     expect(result.pass).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// checkScopeClean
+// ---------------------------------------------------------------------------
+
+describe('checkScopeClean', () => {
+  it('passes with no scope files', () => {
+    const files = [{ filename: 'packages/squad-sdk/src/index.ts' }, { filename: 'README.md' }];
+    const result = checkScopeClean(files);
+    expect(result.pass).toBe(true);
+    expect(result.detail).toContain('No .squad/ or docs/proposals/ files');
+  });
+
+  it('warns when .squad/ files are present', () => {
+    const files = [{ filename: '.squad/team.md' }, { filename: 'packages/squad-sdk/src/index.ts' }];
+    const result = checkScopeClean(files);
+    expect(result.pass).toBe(true);
+    expect(result.detail).toContain('1 .squad/ file(s)');
+    expect(result.detail).toContain('ensure these are intentional');
+  });
+
+  it('warns when docs/proposals/ files are present', () => {
+    const files = [{ filename: 'docs/proposals/my-proposal.md' }];
+    const result = checkScopeClean(files);
+    expect(result.pass).toBe(true);
+    expect(result.detail).toContain('1 docs/proposals/ file(s)');
+    expect(result.detail).toContain('ensure these are intentional');
+  });
+
+  it('warns with both .squad/ and docs/proposals/ counts', () => {
+    const files = [
+      { filename: '.squad/team.md' },
+      { filename: '.squad/routing.md' },
+      { filename: 'docs/proposals/pr-readiness-checks.md' },
+    ];
+    const result = checkScopeClean(files);
+    expect(result.pass).toBe(true);
+    expect(result.detail).toContain('2 .squad/ file(s)');
+    expect(result.detail).toContain('1 docs/proposals/ file(s)');
+  });
+
+  it('catches nested .squad/ paths', () => {
+    const files = [{ filename: '.squad/agents/eecom/history.md' }];
+    const result = checkScopeClean(files);
+    expect(result.pass).toBe(true);
+    expect(result.detail).toContain('1 .squad/ file(s)');
+  });
+
+  it('handles null/undefined files gracefully', () => {
+    const result = checkScopeClean(null);
+    expect(result.pass).toBe(true);
+    expect(result.detail).toContain('No .squad/ or docs/proposals/ files');
   });
 });
 
@@ -484,7 +539,7 @@ describe('run()', () => {
     const result = await run({ env: baseEnv, fetchFn: mockFetch });
 
     expect(result.action).toBe('created');
-    expect(result.checks).toHaveLength(7);
+    expect(result.checks).toHaveLength(8);
     expect(result.checks.every((c) => c.pass)).toBe(true);
 
     // Verify POST was called (not PATCH)
@@ -616,10 +671,10 @@ describe('run()', () => {
     expect(copilotCheck.detail).toContain('No Copilot review yet');
   });
 
-  it('always produces 7 checks', async () => {
+  it('always produces 8 checks', async () => {
     const mockFetch = createMockFetch();
     const result = await run({ env: baseEnv, fetchFn: mockFetch });
-    expect(result.checks).toHaveLength(7);
+    expect(result.checks).toHaveLength(8);
 
     const names = result.checks.map((c) => c.name);
     expect(names).toEqual([
@@ -628,6 +683,7 @@ describe('run()', () => {
       'Branch up to date',
       'Copilot review',
       'Changeset present',
+      'Scope clean',
       'No merge conflicts',
       'CI passing',
     ]);

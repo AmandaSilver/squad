@@ -157,7 +157,32 @@ export function checkMergeability(mergeable) {
 }
 
 /**
- * Check 7: CI passing.
+ * Check 7: Scope cleanliness — warn when PR includes `.squad/` or `docs/proposals/` files.
+ * Informational only (always passes); helps flag accidental scope creep.
+ * @param {Array<{ filename: string }>} files — files changed in the PR
+ * @returns {{ pass: boolean, detail: string }}
+ */
+export function checkScopeClean(files) {
+  const squadFiles = (files || []).filter((f) => f.filename.startsWith('.squad/'));
+  const proposalFiles = (files || []).filter((f) => f.filename.startsWith('docs/proposals/'));
+  const squadCount = squadFiles.length;
+  const proposalCount = proposalFiles.length;
+
+  if (squadCount === 0 && proposalCount === 0) {
+    return { pass: true, detail: 'No .squad/ or docs/proposals/ files' };
+  }
+
+  const parts = [];
+  if (squadCount > 0) parts.push(`${squadCount} .squad/ file(s)`);
+  if (proposalCount > 0) parts.push(`${proposalCount} docs/proposals/ file(s)`);
+  return {
+    pass: true,
+    detail: `⚠️ PR includes ${parts.join(' and ')} — ensure these are intentional`,
+  };
+}
+
+/**
+ * Check 8: CI passing.
  * @param {Array<{ name: string, conclusion: string|null, status: string }>} checkRuns
  * @param {Array<object>} statuses — combined status entries
  * @returns {{ pass: boolean, detail: string }}
@@ -345,7 +370,10 @@ export async function run({ env = process.env, fetchFn = globalThis.fetch } = {}
   );
   checks.push({ name: 'Changeset present', ...checkChangeset(files, prLabels) });
 
-  // 6. Mergeability
+  // 6. Scope cleanliness
+  checks.push({ name: 'Scope clean', ...checkScopeClean(files) });
+
+  // 7. Mergeability
   let mergeable = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const prRes = await fetchFn(`${apiBase}/pulls/${prNumber}`, {
@@ -363,7 +391,7 @@ export async function run({ env = process.env, fetchFn = globalThis.fetch } = {}
   }
   checks.push({ name: 'No merge conflicts', ...checkMergeability(mergeable) });
 
-  // 7. CI status
+  // 8. CI status
   let checkRuns = [];
   let statusEntries = [];
   try {
