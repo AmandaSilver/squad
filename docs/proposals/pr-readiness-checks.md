@@ -52,7 +52,7 @@ Branch rulesets for native enforcement + small Action for custom checks.
 2. **Actionable feedback.** A checklist comment with ✅/❌ is dramatically better UX than a red CI badge with "required check failed."
 3. **Zero external dependencies.** Uses only `actions/github-script` — no marketplace actions, no external services.
 4. **Complements existing CI.** Runs alongside `squad-ci.yml` without replacing anything. The readiness check is informational (comment), while CI is enforcement (status check).
-5. **Fork-safe.** Using `pull_request` (not `pull_request_target`) means it works for fork PRs with appropriate permission scoping.
+5. **Fork-aware.** Using `pull_request_target` (not `pull_request`) avoids running forked code with elevated permissions. Note: PRs from forks typically get a read-only token, so comment creation/updating will either (a) be skipped for forks (checks still run read-only), or (b) require the repo to be configured to grant write tokens to fork workflows.
 
 **What it can't enforce natively:** Branch rulesets for merge protection. But Brady already has branch protection on `dev`. The Action adds the missing contributor feedback layer.
 
