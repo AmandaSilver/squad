@@ -208,6 +208,14 @@ describe('analyzeFiles', () => {
     expect(result.moduleDetails['src/adapter/'].primaryOwner).toBe('EECOM');
   });
 
+  it('includes both primary and secondary owners in ownersTouched', () => {
+    const files = ['src/adapter/client.ts']; // EECOM primary, CAPCOM secondary
+    const result = analyzeFiles(files, registry);
+
+    expect(result.summary.ownersTouched).toContain('EECOM');
+    expect(result.summary.ownersTouched).toContain('CAPCOM');
+  });
+
   it('handles empty file list gracefully', () => {
     const result = analyzeFiles([], registry);
 

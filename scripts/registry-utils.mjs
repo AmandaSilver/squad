@@ -43,7 +43,7 @@ export function resolveFileToModule(filePath) {
   const registry = loadRegistry();
   let normalized = filePath.replace(/\\/g, '/').replace(/^\.\//, '');
 
-  // Determine package from file path prefix (e.g. packages/squad-sdk/ ΓåÆ squad-sdk)
+  // Determine package from file path prefix (e.g. packages/squad-sdk/ → squad-sdk)
   let detectedPackage = null;
   for (const [name, pkg] of Object.entries(registry.packages)) {
     const prefix = pkg.path + '/';

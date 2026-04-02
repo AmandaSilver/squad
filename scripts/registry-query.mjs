@@ -1,9 +1,10 @@
 /**
  * registry-query.mjs — Query & analysis layer for .squad/repo-registry.json.
  *
- * Builds on top of registry-utils.mjs (PR #737) to provide batch file analysis,
- * risk tier computation, and owner aggregation. Shared foundation consumed by
- * #670 (layout manifest) and #733 (PR impact analysis).
+ * Provides pure functions over a passed-in registry object to perform batch
+ * file analysis, risk tier computation, and owner aggregation. Includes a
+ * small convenience helper to load the registry JSON from disk. Shared
+ * foundation consumed by #670 (layout manifest) and #733 (PR impact analysis).
  *
  * @module scripts/registry-query
  */
@@ -204,6 +205,7 @@ export function analyzeFiles(filePaths, registry) {
 
     // Owners
     if (f.primaryOwner) ownersSet.add(f.primaryOwner);
+    if (f.secondaryOwner) ownersSet.add(f.secondaryOwner);
 
     // Critical & template files
     if (f.tier === 'critical') criticalFiles.push(f.filePath);
@@ -221,7 +223,7 @@ export function analyzeFiles(filePaths, registry) {
 
   // Boundary crossing: modules spanning >1 package
   const boundariesCrossed =
-    packagesTouched.length > 1 ? modulesTouched.length - 1 : 0;
+    packagesTouched.length > 1 ? packagesTouched.length - 1 : 0;
 
   return {
     files,
